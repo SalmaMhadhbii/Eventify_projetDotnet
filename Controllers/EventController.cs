@@ -21,5 +21,37 @@ namespace Eventify_projetDotnet.Controllers
             return View(events);
         }
 
+        
+        // GET: /Event/Create
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        // POST: /Event/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Event newEvent)
+        {
+            if (newEvent.EndDate <= newEvent.StartDate)
+            {
+                ModelState.AddModelError(
+                    "EndDate",
+                    "La date de fin doit être après la date de début."
+                );
+            }
+
+            if (ModelState.IsValid)
+            //ModelState.IsValid : vérifie les règles de validation définies dans Event.cs.
+            {
+                await _eventService.CreateAsync(newEvent);
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(newEvent);
+        }
+
+
     }
 }
