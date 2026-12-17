@@ -97,5 +97,38 @@ namespace Eventify_projetDotnet.Controllers
 
 
 
+        // GET: /Event/Delete/5
+        public async Task<IActionResult> Delete(int id)
+        {
+            var eventToDelete = await _eventService.GetByIdAsync(id);
+
+            if (eventToDelete == null)
+            {
+                return NotFound();
+            }
+
+            return View(eventToDelete);
+        }
+
+        // POST: /Event/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var eventToDelete = await _eventService.GetByIdAsync(id);
+
+            if (eventToDelete == null)
+            {
+                return NotFound();
+            }
+
+            await _eventService.DeleteAsync(id);
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
+
+
     }
 }
