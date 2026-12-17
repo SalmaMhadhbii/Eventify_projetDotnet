@@ -53,5 +53,49 @@ namespace Eventify_projetDotnet.Controllers
         }
 
 
+
+        // GET: /Event/Edit/5
+        public async Task<IActionResult> Edit(int id)
+        {
+            var eventToEdit = await _eventService.GetByIdAsync(id);
+
+            if (eventToEdit == null)
+            {
+                return NotFound();
+            }
+
+            return View(eventToEdit);
+        }
+
+        // POST: /Event/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, Event updatedEvent)
+        {
+            if (id != updatedEvent.Id)
+            {
+                return BadRequest();
+            }
+
+            if (updatedEvent.EndDate <= updatedEvent.StartDate)
+            {
+                ModelState.AddModelError(
+                    "EndDate",
+                    "La date de fin doit être après la date de début."
+                );
+            }
+
+            if (ModelState.IsValid)
+            {
+                await _eventService.UpdateAsync(updatedEvent);
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(updatedEvent);
+        }
+
+
+
     }
 }
