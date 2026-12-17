@@ -1,0 +1,48 @@
+
+@model List<Eventify_projetDotnet.Models.Event>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<h1>Events</h1>
+
+<p>
+    <a asp-controller="Event"
+       asp-action="Create"
+       class="btn btn-primary">
+        Create Event
+    </a>
+</p>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No events available yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Location</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Capacity</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Location</td>
+                    <td>@item.StartDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.EndDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.Capacity</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

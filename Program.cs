@@ -1,5 +1,7 @@
 using Eventify_projetDotnet.Data;
 using Microsoft.EntityFrameworkCore;
+using Eventify_projetDotnet.Services.ServiceContracts;
+using Eventify_projetDotnet.Services.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +10,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
 
+builder.Services.AddScoped<IEventService, EventService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
