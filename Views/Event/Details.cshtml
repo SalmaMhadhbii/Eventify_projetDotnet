@@ -1,0 +1,75 @@
+@model Eventify_projetDotnet.Models.Event
+
+@{
+    ViewData["Title"] = "Détails de l'événement";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Détails de l'événement</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h3 class="card-title mb-3">@Model.Title</h3>
+
+            <hr />
+
+            <p>
+                <strong>Description :</strong>
+                @Model.Description
+            </p>
+
+            <p>
+                <strong>Lieu :</strong>
+                @Model.Location
+            </p>
+
+            <p>
+                <strong>Date de début :</strong>
+                @Model.StartDate.ToString("dd/MM/yyyy HH:mm")
+            </p>
+
+            <p>
+                <strong>Date de fin :</strong>
+                @Model.EndDate.ToString("dd/MM/yyyy HH:mm")
+            </p>
+
+            <p>
+                <strong>Capacité :</strong>
+                @Model.Capacity participants
+            </p>
+
+            <p>
+                <strong>Catégorie ID :</strong>
+                @Model.CategoryId
+            </p>
+
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="mt-3">
+                    <strong>Image :</strong>
+                    <br />
+                    <img src="@Model.ImageUrl"
+                         alt="Image de l'événement"
+                         class="img-fluid rounded mt-2"
+                         style="max-width: 400px;" />
+                </div>
+            }
+
+            <hr />
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Retour à la liste
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary">
+                Modifier
+            </a>
+
+        </div>
+    </div>
+
+</div>

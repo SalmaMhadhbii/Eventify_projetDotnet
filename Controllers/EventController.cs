@@ -21,6 +21,19 @@ namespace Eventify_projetDotnet.Controllers
             return View(events);
         }
 
+        // GET: /Event/Details/5
+        public async Task<IActionResult> Details(int id)
+        {
+            var eventDetails = await _eventService.GetByIdAsync(id);
+
+            if (eventDetails == null)
+            {
+                return NotFound();
+            }
+
+            return View(eventDetails);
+        }
+
         
         // GET: /Event/Create
         public IActionResult Create()
