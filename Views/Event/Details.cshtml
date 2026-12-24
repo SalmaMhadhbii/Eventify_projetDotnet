@@ -1,0 +1,95 @@
+
+@model Eventify_projetDotnet.Models.Event
+
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<div class="event-details-page">
+
+    <!-- Page heading -->
+    <div class="event-form-heading">
+        <h1>Event Details</h1>
+        <p>View all the information about this event.</p>
+    </div>
+
+    <!-- Event information card -->
+    <div class="event-details-card">
+
+        <div class="event-details-header">
+            <div>
+                <span class="event-details-label">EVENT</span>
+                <h2>@Model.Title</h2>
+            </div>
+
+            <span class="capacity-badge">
+                @Model.Capacity participants
+            </span>
+        </div>
+
+        <hr />
+
+        <div class="event-details-content">
+
+            <div class="event-detail-item">
+                <span class="event-detail-label">Description</span>
+                <p>@Model.Description</p>
+            </div>
+
+            <div class="event-detail-item">
+                <span class="event-detail-label">Location</span>
+                <p>@Model.Location</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="event-detail-item">
+                        <span class="event-detail-label">Start Date</span>
+                        <p>@Model.StartDate.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="event-detail-item">
+                        <span class="event-detail-label">End Date</span>
+                        <p>@Model.EndDate.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="event-detail-item">
+                <span class="event-detail-label">Category ID</span>
+                <p>@Model.CategoryId</p>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="event-detail-item">
+                    <span class="event-detail-label">Event Image</span>
+
+                    <img src="@Model.ImageUrl"
+                         alt="Event image"
+                         class="event-details-image" />
+                </div>
+            }
+
+        </div>
+
+        <div class="event-details-actions">
+
+            <a asp-action="Index"
+               class="btn eventify-reset-btn">
+                Back to Events
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn eventify-primary-btn">
+                Edit Event
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

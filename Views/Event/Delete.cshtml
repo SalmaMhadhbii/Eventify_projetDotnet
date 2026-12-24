@@ -1,0 +1,87 @@
+
+@model Eventify_projetDotnet.Models.Event
+
+@{
+    ViewData["Title"] = "Delete Event";
+}
+
+<div class="event-details-page">
+
+    <div class="event-form-heading">
+        <h1 class="events-title">Delete Event</h1>
+        <p class="events-subtitle">
+            Review the event information before deleting it.
+        </p>
+    </div>
+
+    <div class="event-details-card">
+
+        <div class="delete-warning">
+            <div class="delete-warning-icon">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+
+            <div>
+                <h5>Are you sure?</h5>
+                <p>
+                    This action cannot be undone. The event will be permanently deleted.
+                </p>
+            </div>
+        </div>
+
+        <div class="event-details-header">
+            <h3>@Model.Title</h3>
+        </div>
+
+        <div class="event-detail-item">
+            <span class="event-detail-label">Description</span>
+            <p>@Model.Description</p>
+        </div>
+
+        <div class="event-detail-item">
+            <span class="event-detail-label">Location</span>
+            <p>@Model.Location</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="event-detail-item">
+                    <span class="event-detail-label">Start Date</span>
+                    <p>@Model.StartDate.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="event-detail-item">
+                    <span class="event-detail-label">End Date</span>
+                    <p>@Model.EndDate.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-detail-item">
+            <span class="event-detail-label">Capacity</span>
+            <p>@Model.Capacity participants</p>
+        </div>
+
+        <div class="event-details-actions">
+
+            <form asp-action="Delete"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <button type="submit" class="delete-confirm-btn">
+                    <i class="bi bi-trash"></i>
+                    Confirm Delete
+                </button>
+
+            </form>
+
+            <a asp-action="Index" class="eventify-reset-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </div>
+</div>

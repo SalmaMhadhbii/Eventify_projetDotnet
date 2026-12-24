@@ -1,0 +1,122 @@
+
+@model Eventify_projetDotnet.Models.Event
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<div class="event-form-page">
+
+    <div class="event-form-heading">
+        <h1>Create a New Event</h1>
+        <p>Fill in the information below to create your event.</p>
+    </div>
+
+    <div class="event-form-card">
+
+        <form asp-controller="Event"
+              asp-action="Create"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="row">
+
+                <div class="col-md-12 mb-3">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title"
+                           class="form-control eventify-input"
+                           placeholder="Enter event title..." />
+                    <span asp-validation-for="Title"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description"
+                              class="form-control eventify-input"
+                              rows="4"
+                              placeholder="Describe your event..."></textarea>
+                    <span asp-validation-for="Description"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label asp-for="Location" class="form-label"></label>
+                    <input asp-for="Location"
+                           class="form-control eventify-input"
+                           placeholder="Enter event location..." />
+                    <span asp-validation-for="Location"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StartDate" class="form-label"></label>
+                    <input asp-for="StartDate"
+                           type="datetime-local"
+                           class="form-control eventify-input" />
+                    <span asp-validation-for="StartDate"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EndDate" class="form-label"></label>
+                    <input asp-for="EndDate"
+                           type="datetime-local"
+                           class="form-control eventify-input" />
+                    <span asp-validation-for="EndDate"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Capacity" class="form-label"></label>
+                    <input asp-for="Capacity"
+                           type="number"
+                           class="form-control eventify-input"
+                           placeholder="Maximum participants" />
+                    <span asp-validation-for="Capacity"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CategoryId" class="form-label"></label>
+                    <input asp-for="CategoryId"
+                           type="number"
+                           class="form-control eventify-input"
+                           placeholder="Enter category ID" />
+                    <span asp-validation-for="CategoryId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-12 mb-4">
+                    <label asp-for="ImageUrl" class="form-label"></label>
+                    <input asp-for="ImageUrl"
+                           class="form-control eventify-input"
+                           placeholder="Enter image URL (optional)" />
+                    <span asp-validation-for="ImageUrl"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="event-form-actions">
+                <a asp-action="Index"
+                   class="btn eventify-reset-btn">
+                    Back to Events
+                </a>
+
+                <button type="submit"
+                        class="btn eventify-primary-btn">
+                    Create Event
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
