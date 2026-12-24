@@ -15,11 +15,54 @@ namespace Eventify_projetDotnet.Controllers
         }
 
         // GET: Event
-        public async Task<IActionResult> Index()
+        // GET: /Event
+        
+// GET: Event
+// GET: /Event
+        public async Task<IActionResult> Index(
+            string? searchString,
+            string? sortOrder,
+            int pageNumber = 1)
         {
-            var events = await _eventService.GetAllAsync();
+            // Nombre d'événements par page
+            int pageSize = 5;
+
+            // Nombre total d'événements correspondant à la recherche
+            int totalEvents = await _eventService.GetTotalCountAsync(searchString);
+
+            // Calcul du nombre total de pages
+            int totalPages = (int)Math.Ceiling((double)totalEvents / pageSize);
+
+            ViewData["TotalEvents"] = totalEvents;
+
+            // Vérifier que le numéro de page est valide
+            if (pageNumber < 1)
+            {
+                pageNumber = 1;
+            }
+
+            if (totalPages > 0 && pageNumber > totalPages)
+            {
+                pageNumber = totalPages;
+            }
+
+            // Récupérer les événements de la page actuelle
+            var events = await _eventService.GetAllAsync(
+                searchString,
+                sortOrder,
+                pageNumber,
+                pageSize
+            );
+
+            // Informations envoyées à la View
+            ViewData["CurrentFilter"] = searchString;
+            ViewData["CurrentSort"] = sortOrder;
+            ViewData["CurrentPage"] = pageNumber;
+            ViewData["TotalPages"] = totalPages;
+
             return View(events);
         }
+
 
         // GET: /Event/Details/5
         public async Task<IActionResult> Details(int id)

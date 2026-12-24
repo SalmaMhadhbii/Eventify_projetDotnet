@@ -3,67 +3,249 @@
 
 @{
     ViewData["Title"] = "Events";
+
+    int currentPage = ViewData["CurrentPage"] != null
+        ? (int)ViewData["CurrentPage"] : 1;
+
+    int totalPages = ViewData["TotalPages"] != null
+        ? (int)ViewData["TotalPages"] : 0;
+
+    int totalEvents = ViewData["TotalEvents"] != null
+        ? (int)ViewData["TotalEvents"] : Model.Count;
 }
 
-<h1>Events</h1>
+<div class="events-page">
 
-<p>
-    <a asp-controller="Event"
-       asp-action="Create"
-       class="btn btn-primary">
-        Create Event
-    </a>
-</p>
+    <!-- Page heading -->
+    <div class="events-heading">
+        <div>
+            <h1 class="events-title">Discover Events</h1>
+            <p class="events-subtitle">
+                Manage and organize all your events in one place.
+            </p>
+        </div>
 
-@if (Model == null || !Model.Any())
-{
-    <p>No events available yet.</p>
-}
-else
-{
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Location</th>
-                <th>Start Date</th>
-                <th>End Date</th>
-                <th>Capacity</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+        <a asp-controller="Event"
+           asp-action="Create"
+           class="btn eventify-primary-btn">
+            + Create Event
+        </a>
+    </div>
 
-        <tbody>
-            @foreach (var item in Model)
+    <!-- Search and Sort -->
+    <div class="event-filter-card">
+        <form asp-controller="Event"
+              asp-action="Index"
+              method="get"
+              class="row g-3 align-items-end">
+
+            <div class="col-md-5">
+                <label class="form-label" for="searchString">
+                    Search events
+                </label>
+
+                <input type="text"
+                       id="searchString"
+                       name="searchString"
+                       value="@ViewData["CurrentFilter"]"
+                       class="form-control eventify-input"
+                       placeholder="Enter an event title..." />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label" for="sortOrder">
+                    Sort by date
+                </label>
+
+                <select id="sortOrder"
+                        name="sortOrder"
+                        class="form-select eventify-input">
+
+                    <option value=""
+                            selected="@(ViewData["CurrentSort"] == null || ViewData["CurrentSort"]?.ToString() == "")">
+                        Oldest first
+                    </option>
+
+                    <option value="date_desc"
+                            selected="@(ViewData["CurrentSort"]?.ToString() == "date_desc")">
+                        Newest first
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit"
+                        class="btn eventify-primary-btn flex-grow-1">
+                    Search
+                </button>
+
+                <a asp-action="Index"
+                   class="btn eventify-reset-btn">
+                    Reset
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Events table -->
+    <div class="event-table-card">
+
+        <div class="event-table-heading">
+            <h5>All Events</h5>
+
+            <span class="event-count">
+                @totalEvents event(s)
+            </span>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="event-empty-state">
+                <h5>No events found</h5>
+                <p>
+                    There are no events to display.
+                    Try another search or create a new event.
+                </p>
+
+                <a asp-controller="Event"
+                   asp-action="Create"
+                   class="btn eventify-primary-btn">
+                    Create your first event
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table eventify-table align-middle mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Location</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Capacity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="event-title-cell">
+                                    @item.Title
+                                </td>
+
+                                <td>@item.Location</td>
+
+                                <td>
+                                    @item.StartDate.ToString("dd/MM/yyyy HH:mm")
+                                </td>
+
+                                <td>
+                                    @item.EndDate.ToString("dd/MM/yyyy HH:mm")
+                                </td>
+
+                                <td>
+                                    <span class="capacity-badge">
+                                        @item.Capacity
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="event-actions">
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@item.Id"
+                                           class="btn event-action-btn details-btn">
+                                            Details
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.Id"
+                                           class="btn event-action-btn edit-btn">
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.Id"
+                                           class="btn event-action-btn delete-btn">
+                                            Delete
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            @if (totalPages > 1)
             {
-                <tr>
-                    <td>@item.Title</td>
-                    <td>@item.Location</td>
-                    <td>@item.StartDate.ToString("dd/MM/yyyy HH:mm")</td>
-                    <td>@item.EndDate.ToString("dd/MM/yyyy HH:mm")</td>
-                    <td>@item.Capacity</td>
+                <div class="event-pagination">
 
-                    <td>
-                        <a asp-action="Details"
-                           asp-route-id="@item.Id"
-                           class="btn btn-info">
-                            Details
-                        </a>
+                    <span class="pagination-info">
+                        Page @currentPage of @totalPages
+                    </span>
 
-                        <a asp-action="Edit"
-                           asp-route-id="@item.Id"
-                           class="btn btn-warning">
-                            Edit
-                        </a>
+                    <div class="pagination-buttons">
 
-                        <a asp-action="Delete"
-                           asp-route-id="@item.Id"
-                           class="btn btn-danger">
-                            Delete
-                        </a>
-                    </td>
-                </tr>
+                        @if (currentPage > 1)
+                        {
+                            <a asp-action="Index"
+                               asp-route-pageNumber="@(currentPage - 1)"
+                               asp-route-searchString="@ViewData["CurrentFilter"]"
+                               asp-route-sortOrder="@ViewData["CurrentSort"]"
+                               class="pagination-btn">
+                                &laquo; Previous
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="pagination-btn disabled">
+                                &laquo; Previous
+                            </span>
+                        }
+
+                        @for (int i = 1; i <= totalPages; i++)
+                        {
+                            <a asp-action="Index"
+                               asp-route-pageNumber="@i"
+                               asp-route-searchString="@ViewData["CurrentFilter"]"
+                               asp-route-sortOrder="@ViewData["CurrentSort"]"
+                               class="pagination-btn @(i == currentPage ? "active" : "")">
+                                @i
+                            </a>
+                        }
+
+                        @if (currentPage < totalPages)
+                        {
+                            <a asp-action="Index"
+                               asp-route-pageNumber="@(currentPage + 1)"
+                               asp-route-searchString="@ViewData["CurrentFilter"]"
+                               asp-route-sortOrder="@ViewData["CurrentSort"]"
+                               class="pagination-btn">
+                                Next &raquo;
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="pagination-btn disabled">
+                                Next &raquo;
+                            </span>
+                        }
+
+                    </div>
+                </div>
             }
-        </tbody>
-    </table>
-}
+        }
+
+    </div>
+
+</div>

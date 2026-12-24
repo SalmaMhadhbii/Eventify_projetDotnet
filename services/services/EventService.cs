@@ -15,9 +15,52 @@ namespace Eventify_projetDotnet.Services.Services
             _context = context;
         }
 
-        public async Task<List<Event>> GetAllAsync()
+        public async Task<List<Event>> GetAllAsync(
+            string? searchString,
+            string? sortOrder,
+            int pageNumber,
+            int pageSize)
         {
-            return await _context.Events.ToListAsync();
+            IQueryable<Event> query = _context.Events;
+
+            // Recherche par titre
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                query = query.Where(e => e.Title.Contains(searchString));
+            }
+
+            // Tri par date
+            switch (sortOrder)
+            {
+                case "date_desc":
+                    query = query.OrderByDescending(e => e.StartDate)
+                                 .ThenBy(e => e.Id);
+                    break;
+
+                default:
+                    query = query.OrderBy(e => e.StartDate)
+                                 .ThenBy(e => e.Id);
+                    break;
+            }
+
+            // Pagination
+            return await query
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+        }
+
+        public async Task<int> GetTotalCountAsync(string? searchString)
+        {
+            IQueryable<Event> query = _context.Events;
+
+            // Compter les événements correspondant à la recherche
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                query = query.Where(e => e.Title.Contains(searchString));
+            }
+
+            return await query.CountAsync();
         }
 
         public async Task<Event?> GetByIdAsync(int id)
