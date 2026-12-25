@@ -1,0 +1,26 @@
+@model Eventify_projetDotnet.ViewModels.RegistrationCreateViewModel
+@{ ViewData["Title"] = "Add Registration"; }
+
+<div class="events-page">
+    <h1 class="events-title">Add Registration</h1>
+    <div class="event-table-card">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <label asp-for="EventId" class="form-label">Event</label>
+            <select asp-for="EventId" asp-items="Model.Events" class="form-select mb-3">
+                <option value="0">-- Choose an event --</option>
+            </select>
+            <label asp-for="ParticipantId" class="form-label">Participant</label>
+            <select asp-for="ParticipantId" asp-items="Model.Participants" class="form-select mb-3">
+                <option value="0">-- Choose a participant --</option>
+            </select>
+            <label asp-for="Status" class="form-label">Status</label>
+            <select asp-for="Status" class="form-select mb-3">
+                <option>Pending</option>
+                <option>Confirmed</option>
+            </select>
+            <button type="submit" class="eventify-primary-btn">Save</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

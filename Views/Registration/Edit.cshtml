@@ -1,0 +1,22 @@
+@model Registration
+@{ ViewData["Title"] = "Edit Registration"; }
+
+<div class="events-page">
+    <h1 class="events-title">Edit Registration</h1>
+    <div class="event-table-card">
+        <p><strong>Event:</strong> @Model.Event?.Title</p>
+        <p><strong>Participant:</strong> @Model.Participant?.FullName (@Model.Participant?.Email)</p>
+        <p><strong>Date:</strong> @Model.RegistrationDate.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Status:</strong> <partial name="_Status" model="Model.Status" /></p>
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <select name="status" class="form-select mb-3">
+                @foreach (var s in new[] { "Pending", "Confirmed", "Cancelled" })
+                {
+                    <option value="@s" selected="@(s == Model.Status)">@s</option>
+                }
+            </select>
+            <button type="submit" class="eventify-primary-btn">Save</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
