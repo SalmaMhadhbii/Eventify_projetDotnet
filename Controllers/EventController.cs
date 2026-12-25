@@ -2,6 +2,7 @@ using Eventify_projetDotnet.Models;
 using Eventify_projetDotnet.Services.ServiceContracts;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 namespace Eventify_projetDotnet.Controllers
 {
@@ -211,7 +212,15 @@ namespace Eventify_projetDotnet.Controllers
                 return NotFound();
             }
 
-            await _eventService.DeleteAsync(id);
+            try
+             {
+                  await _eventService.DeleteAsync(id);
+             }
+            catch (DbUpdateException)
+           {
+            TempData["Error"] = "Suppression impossible : cet événement a des inscriptions.";
+             return RedirectToAction(nameof(Index));
+            }
 
             TempData["Success"] = "Event deleted successfully!";
 

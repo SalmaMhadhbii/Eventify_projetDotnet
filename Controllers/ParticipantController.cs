@@ -2,6 +2,7 @@
 using Eventify_projetDotnet.Models;
 using Eventify_projetDotnet.Services.ServiceContracts;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Eventify_projetDotnet.Controllers
 {
@@ -147,12 +148,22 @@ namespace Eventify_projetDotnet.Controllers
             return View(participant);
         }
 
-        // POST: Participant/Delete/5
+                // POST: Participant/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var deleted = await _participantService.DeleteAsync(id);
+            bool deleted;
+
+            try
+            {
+                deleted = await _participantService.DeleteAsync(id);
+            }
+            catch (DbUpdateException)
+            {
+                TempData["Error"] = "Suppression impossible : ce participant a des inscriptions.";
+                return RedirectToAction(nameof(Index));
+            }
 
             if (!deleted)
                 return NotFound();
