@@ -31,6 +31,10 @@ namespace Eventify_projetDotnet.Models
         public string? ImageUrl { get; set; }
 
         // Clé étrangère vers Category
-        public int CategoryId { get; set; }
+public int CategoryId { get; set; }
+
+// Navigation vers Category
+[Microsoft.AspNetCore.Mvc.ModelBinding.Validation.ValidateNever]
+public Category? Category { get; set; }
     }
 }

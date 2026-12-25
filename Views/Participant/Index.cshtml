@@ -1,0 +1,151 @@
+﻿@model IEnumerable<Eventify_projetDotnet.Models.Participant>
+
+@{
+    ViewData["Title"] = "Participants";
+}
+
+<div class="events-page">
+
+    <div class="events-heading">
+        <div>
+            <h1 class="events-title">Participants Management</h1>
+            <p class="events-subtitle">
+                Manage all participants registered on your platform.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="eventify-primary-btn">
+            <i class="bi bi-person-plus"></i>
+            Add Participant
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle"></i>
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="event-table-card">
+
+        <div class="event-table-heading">
+            <h5>Participants List</h5>
+            <span class="event-count">
+                @(Model?.Count() ?? 0) Participants
+            </span>
+        </div>
+
+        <form asp-action="Index" method="get" class="mb-4">
+            <div class="input-group">
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       class="form-control"
+                       placeholder="Search by name or email..." />
+
+                <button type="submit" class="eventify-primary-btn">
+                    <i class="bi bi-search"></i>
+                    Search
+                </button>
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Reset
+                </a>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table eventify-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var participant in Model)
+                        {
+                            <tr>
+                                <td class="event-title-cell">
+                                    <i class="bi bi-person-circle"></i>
+                                    @participant.FullName
+                                </td>
+
+                                <td>@participant.Email</td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(participant.Phone)
+                                        ? "Not provided"
+                                        : participant.Phone)
+                                </td>
+
+                                <td>
+                                    <div class="event-actions">
+
+    <a asp-action="Details"
+       asp-route-id="@participant.Id"
+       class="event-action-btn details-btn"
+       title="Details">
+        <i class="bi bi-eye"></i>
+        <span>Details</span>
+    </a>
+
+    <a asp-action="Edit"
+       asp-route-id="@participant.Id"
+       class="event-action-btn edit-btn"
+       title="Edit">
+        <i class="bi bi-pencil-square"></i>
+        <span>Edit</span>
+    </a>
+
+    <a asp-action="Delete"
+       asp-route-id="@participant.Id"
+       class="event-action-btn delete-btn"
+       title="Delete">
+        <i class="bi bi-trash"></i>
+        <span>Delete</span>
+    </a>
+
+</div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4">
+                                <div class="event-empty-state">
+                                    <i class="bi bi-people"></i>
+                                    <h5>No participants found</h5>
+                                    <p>Add your first participant to get started.</p>
+
+                                    <a asp-action="Create"
+                                       class="eventify-primary-btn">
+                                        <i class="bi bi-person-plus"></i>
+                                        Add Participant
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>

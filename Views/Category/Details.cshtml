@@ -1,0 +1,141 @@
+﻿
+@model Eventify_projetDotnet.Models.Category
+
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<div class="event-details-page category-details-page">
+
+    <div class="event-form-heading">
+        <h1>Category Details</h1>
+        <p>View category information and associated events.</p>
+    </div>
+
+    <div class="event-details-card">
+
+        <div class="event-details-header">
+            <div>
+                <span class="event-details-label">CATEGORY INFORMATION</span>
+
+                <h2>
+                    <i class="bi bi-tag me-2"></i>
+                    @Model.Name
+                </h2>
+            </div>
+
+            <span class="capacity-badge">
+                @(Model.Events?.Count ?? 0) Events
+            </span>
+        </div>
+
+        <hr />
+
+        <div class="row">
+
+            <div class="col-md-6 event-detail-item">
+                <span class="event-detail-label">Category ID</span>
+                <p>#@Model.Id</p>
+            </div>
+
+            <div class="col-md-6 event-detail-item">
+                <span class="event-detail-label">Category Name</span>
+                <p>@Model.Name</p>
+            </div>
+
+            <div class="col-12 event-detail-item">
+                <span class="event-detail-label">Description</span>
+
+                <p>
+                    @(string.IsNullOrWhiteSpace(Model.Description)
+                        ? "No description available."
+                        : Model.Description)
+                </p>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <div class="category-associated-events">
+
+            <div class="category-associated-heading">
+                <h5>
+                    <i class="bi bi-calendar-event me-2"></i>
+                    Associated Events
+                </h5>
+
+                <span class="event-count">
+                    @(Model.Events?.Count ?? 0) events
+                </span>
+            </div>
+
+            @if (Model.Events != null && Model.Events.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table eventify-table align-middle mb-0">
+
+                        <thead>
+                            <tr>
+                                <th>Event Title</th>
+                                <th>Location</th>
+                                <th>Start Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var ev in Model.Events)
+                            {
+                                <tr>
+                                    <td class="event-title-cell">
+                                        @ev.Title
+                                    </td>
+
+                                    <td>
+                                        <i class="bi bi-geo-alt me-1"></i>
+                                        @ev.Location
+                                    </td>
+
+                                    <td>
+                                        @ev.StartDate.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="event-empty-state category-details-empty">
+                    <i class="bi bi-calendar-x category-empty-icon"></i>
+                    <h5>No events associated</h5>
+                    <p>
+                        There are currently no events in this category.
+                    </p>
+                </div>
+            }
+
+        </div>
+
+        <div class="event-details-actions">
+
+            <a asp-action="Index"
+               class="eventify-reset-btn text-decoration-none">
+                <i class="bi bi-arrow-left me-1"></i>
+                Back to Categories
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="eventify-primary-btn text-decoration-none">
+                <i class="bi bi-pencil-square me-1"></i>
+                Edit Category
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

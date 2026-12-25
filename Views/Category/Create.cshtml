@@ -1,0 +1,78 @@
+﻿
+@model Eventify_projetDotnet.Models.Category
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="event-form-page category-form-page">
+
+    <div class="event-form-heading">
+        <h1>
+            <i class="bi bi-plus-circle me-2"></i>
+            Create Category
+        </h1>
+
+        <p>
+            Add a new category to organize your events.
+        </p>
+    </div>
+
+    <div class="event-form-card">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-4">
+                <label asp-for="Name" class="form-label">
+                    Category Name <span class="text-danger">*</span>
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control eventify-input"
+                       placeholder="Enter category name..." />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Description" class="form-label">
+                    Description
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control eventify-input"
+                          rows="4"
+                          placeholder="Enter category description..."></textarea>
+
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="event-form-actions">
+
+                <a asp-action="Index"
+                   class="eventify-reset-btn text-decoration-none">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back to Categories
+                </a>
+
+                <button type="submit" class="eventify-primary-btn">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Create Category
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

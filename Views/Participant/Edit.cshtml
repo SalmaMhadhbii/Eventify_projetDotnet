@@ -1,0 +1,85 @@
+﻿@model Eventify_projetDotnet.Models.Participant
+
+@{
+    ViewData["Title"] = "Edit Participant";
+}
+
+<div class="event-form-page">
+
+    <div class="event-form-heading">
+        <h1>Edit Participant</h1>
+        <p>Update the participant's information.</p>
+    </div>
+
+    <div class="event-form-card">
+
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-4">
+                <label asp-for="FullName" class="form-label">
+                    Full Name
+                </label>
+
+                <input asp-for="FullName"
+                       class="form-control eventify-input" />
+
+                <span asp-validation-for="FullName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Email" class="form-label">
+                    Email Address
+                </label>
+
+                <input asp-for="Email"
+                       type="email"
+                       class="form-control eventify-input" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Phone" class="form-label">
+                    Phone Number
+                </label>
+
+                <input asp-for="Phone"
+                       class="form-control eventify-input" />
+
+                <span asp-validation-for="Phone"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="event-form-actions">
+
+                <a asp-action="Index" class="eventify-reset-btn">
+                    <i class="bi bi-arrow-left"></i>
+                    Back
+                </a>
+
+                <button type="submit" class="eventify-primary-btn">
+                    <i class="bi bi-save"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

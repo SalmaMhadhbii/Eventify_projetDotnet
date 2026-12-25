@@ -18,8 +18,10 @@
               asp-action="Create"
               method="post">
 
-            <div asp-validation-summary="ModelOnly"
-                 class="text-danger mb-3"></div>
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All"
+     class="text-danger mb-3"></div>
 
             <div class="row">
 
@@ -79,15 +81,21 @@
                           class="text-danger"></span>
                 </div>
 
+                <!-- Category dropdown -->
                 <div class="col-md-6 mb-3">
-                    <label asp-for="CategoryId" class="form-label"></label>
-                    <input asp-for="CategoryId"
-                           type="number"
-                           class="form-control eventify-input"
-                           placeholder="Enter category ID" />
-                    <span asp-validation-for="CategoryId"
-                          class="text-danger"></span>
-                </div>
+    <label asp-for="CategoryId" class="form-label">
+        Category
+    </label>
+
+    <select asp-for="CategoryId"
+            asp-items="ViewBag.Categories"
+            class="form-select eventify-input">
+        <option value="">-- Select a category --</option>
+    </select>
+
+    <span asp-validation-for="CategoryId"
+          class="text-danger"></span>
+</div>
 
                 <div class="col-md-12 mb-4">
                     <label asp-for="ImageUrl" class="form-label"></label>
@@ -101,6 +109,7 @@
             </div>
 
             <div class="event-form-actions">
+
                 <a asp-action="Index"
                    class="btn eventify-reset-btn">
                     Back to Events
@@ -110,6 +119,7 @@
                         class="btn eventify-primary-btn">
                     Create Event
                 </button>
+
             </div>
 
         </form>

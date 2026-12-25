@@ -1,0 +1,149 @@
+﻿
+@model IEnumerable<Eventify_projetDotnet.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="events-page category-page">
+
+    <div class="events-heading">
+        <div>
+            <h1 class="events-title">Categories</h1>
+            <p class="events-subtitle">
+                Manage and organize your event categories.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="eventify-primary-btn text-decoration-none">
+            <i class="bi bi-plus-circle me-1"></i>
+            Add Category
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle me-2"></i>
+            @TempData["Success"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            @TempData["Error"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="event-table-card">
+
+        <div class="event-table-heading">
+            <h5>
+                <i class="bi bi-tags me-2"></i>
+                Categories List
+            </h5>
+
+            <span class="event-count">
+                @(Model?.Count() ?? 0) categories
+            </span>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table eventify-table align-middle mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th>Events</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var category in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="event-title-cell">
+                                        <i class="bi bi-tag me-2"></i>
+                                        @category.Name
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(category.Description)
+                                        ? "No description"
+                                        : category.Description)
+                                </td>
+
+                                <td>
+                                    <span class="capacity-badge">
+                                        <i class="bi bi-calendar-event me-1"></i>
+                                        @(category.Events?.Count ?? 0)
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="event-actions">
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@category.Id"
+                                           class="event-action-btn details-btn">
+                                            <i class="bi bi-eye"></i>
+                                            Details
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@category.Id"
+                                           class="event-action-btn edit-btn">
+                                            <i class="bi bi-pencil-square"></i>
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@category.Id"
+                                           class="event-action-btn delete-btn">
+                                            <i class="bi bi-trash"></i>
+                                            Delete
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="event-empty-state">
+                <i class="bi bi-tags category-empty-icon"></i>
+
+                <h5>No categories found</h5>
+
+                <p>
+                    You haven't created any categories yet.
+                    Start by adding your first category.
+                </p>
+
+                <a asp-action="Create" class="eventify-primary-btn text-decoration-none">
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Create Category
+                </a>
+            </div>
+        }
+
+    </div>
+
+</div>

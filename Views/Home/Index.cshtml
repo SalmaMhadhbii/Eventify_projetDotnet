@@ -1,8 +1,172 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="home-page">
+
+    <!-- Welcome Section -->
+    <section class="home-hero">
+        <div class="home-hero-content">
+            <span class="home-label">EVENTIFY PLATFORM</span>
+
+            <h1>Welcome to Eventify!</h1>
+
+            <p>
+                Manage your events and categories easily
+                with your event management platform.
+            </p>
+
+            <a asp-controller="Event"
+               asp-action="Index"
+               class="eventify-primary-btn home-hero-btn">
+                <i class="bi bi-calendar-event"></i>
+                Explore Events
+            </a>
+        </div>
+
+        <div class="home-hero-icon">
+            <i class="bi bi-calendar2-heart"></i>
+        </div>
+    </section>
+
+
+    <!-- Modules Section -->
+    <section class="home-modules">
+
+        <div class="home-section-heading">
+            <div>
+                <h2>Management Modules</h2>
+                <p>Choose a module to manage your platform.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Events Card -->
+            <div class="col-md-6">
+                <div class="home-module-card">
+
+                    <div class="home-module-icon events-icon">
+                        <i class="bi bi-calendar-event"></i>
+                    </div>
+
+                    <h3>Events Management</h3>
+
+                    <p>
+                        Create, organize, update and manage
+                        all your events in one place.
+                    </p>
+
+                    <div class="home-module-actions">
+
+                        <a asp-controller="Event"
+                           asp-action="Index"
+                           class="eventify-primary-btn">
+                            View Events
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        <a asp-controller="Event"
+                           asp-action="Create"
+                           class="home-secondary-link">
+                            <i class="bi bi-plus-circle"></i>
+                            Create Event
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+                <!-- Participants Card -->
+            <div class="col-md-6">
+                <div class="home-module-card">
+
+                    <div class="home-module-icon participants-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <h3>Participants Management</h3>
+
+                    <p>
+                        Manage participant information,
+                        add new participants and update their details.
+                    </p>
+
+                    <div class="home-module-actions">
+
+                        <a asp-controller="Participant"
+                           asp-action="Index"
+                           class="eventify-primary-btn">
+                            View Participants
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        <a asp-controller="Participant"
+                           asp-action="Create"
+                           class="home-secondary-link">
+                            <i class="bi bi-person-plus"></i>
+                            Add Participant
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            <!-- Categories Card -->
+            <div class="col-md-6">
+                <div class="home-module-card">
+
+                    <div class="home-module-icon categories-icon">
+                        <i class="bi bi-tags"></i>
+                    </div>
+
+                    <h3>Categories Management</h3>
+
+                    <p>
+                        Organize your events into categories
+                        and manage their information easily.
+                    </p>
+
+                    <div class="home-module-actions">
+
+                        <a asp-controller="Category"
+                           asp-action="Index"
+                           class="eventify-primary-btn">
+                            View Categories
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        <a asp-controller="Category"
+                           asp-action="Create"
+                           class="home-secondary-link">
+                            <i class="bi bi-plus-circle"></i>
+                            Create Category
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Bottom information -->
+    <section class="home-info">
+        <div class="home-info-icon">
+            <i class="bi bi-lightbulb"></i>
+        </div>
+
+        <div>
+            <h5>Everything organized in one place</h5>
+            <p>
+                Use the management modules to keep your
+                events and categories organized.
+            </p>
+        </div>
+    </section>
+
 </div>
