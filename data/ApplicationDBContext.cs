@@ -17,6 +17,7 @@ namespace Eventify_projetDotnet.Data
         public DbSet<Category> Categories { get; set; }
 
         public DbSet<Participant> Participants { get; set; }
+        public DbSet<Registration> Registrations { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -33,6 +34,18 @@ namespace Eventify_projetDotnet.Data
             modelBuilder.Entity<Category>()
                 .HasIndex(c => c.Name)
                 .IsUnique();
+
+            modelBuilder.Entity<Registration>()
+                .HasOne(r => r.Event)
+                .WithMany(e => e.Registrations)
+                .HasForeignKey(r => r.EventId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Registration>()
+                .HasOne(r => r.Participant)
+                .WithMany(p => p.Registrations)
+                .HasForeignKey(r => r.ParticipantId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

@@ -21,7 +21,7 @@ namespace Eventify_projetDotnet.Models
         public string? Phone { get; set; }
 
         // Relation avec les inscriptions
-        // public ICollection<Registration> Registrations { get; set; }
-        //     = new List<Registration>();
+        public ICollection<Registration> Registrations { get; set; }
+            = new List<Registration>();
     }
 }
