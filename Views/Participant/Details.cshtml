@@ -1,0 +1,63 @@
+﻿@model Eventify_projetDotnet.Models.Participant
+
+@{
+    ViewData["Title"] = "Participant Details";
+}
+
+<div class="event-details-page">
+
+    <div class="event-details-card">
+
+        <div class="event-details-header">
+            <div>
+                <h1>Participant Details</h1>
+                <p>View the participant's information.</p>
+            </div>
+
+            <div class="home-module-icon participants-icon">
+                <i class="bi bi-person-circle"></i>
+            </div>
+        </div>
+
+        <div class="event-detail-item">
+            <span class="event-detail-label">Participant ID</span>
+            <strong>#@Model.Id</strong>
+        </div>
+
+        <div class="event-detail-item">
+            <span class="event-detail-label">Full Name</span>
+            <strong>@Model.FullName</strong>
+        </div>
+
+        <div class="event-detail-item">
+            <span class="event-detail-label">Email Address</span>
+            <strong>@Model.Email</strong>
+        </div>
+
+        <div class="event-detail-item">
+            <span class="event-detail-label">Phone Number</span>
+            <strong>
+                @(string.IsNullOrWhiteSpace(Model.Phone)
+                    ? "Not provided"
+                    : Model.Phone)
+            </strong>
+        </div>
+
+        <div class="event-details-actions">
+
+            <a asp-action="Index" class="eventify-reset-btn">
+                <i class="bi bi-arrow-left"></i>
+                Back to Participants
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="eventify-primary-btn">
+                <i class="bi bi-pencil-square"></i>
+                Edit Participant
+            </a>
+
+        </div>
+
+    </div>
+</div>

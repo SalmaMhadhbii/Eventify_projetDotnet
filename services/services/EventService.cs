@@ -74,11 +74,26 @@ namespace Eventify_projetDotnet.Services.Services
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateAsync(Event updatedEvent)
-        {
-            _context.Events.Update(updatedEvent);
-            await _context.SaveChangesAsync();
-        }
+       public async Task UpdateAsync(Event updatedEvent)
+{
+    var existingEvent = await _context.Events.FindAsync(updatedEvent.Id);
+
+    if (existingEvent == null)
+    {
+        return;
+    }
+
+    existingEvent.Title = updatedEvent.Title;
+    existingEvent.Description = updatedEvent.Description;
+    existingEvent.Location = updatedEvent.Location;
+    existingEvent.StartDate = updatedEvent.StartDate;
+    existingEvent.EndDate = updatedEvent.EndDate;
+    existingEvent.Capacity = updatedEvent.Capacity;
+    existingEvent.CategoryId = updatedEvent.CategoryId;
+    existingEvent.ImageUrl = updatedEvent.ImageUrl;
+
+    await _context.SaveChangesAsync();
+}
 
         public async Task DeleteAsync(int id)
         {

@@ -718,3 +718,384 @@
     }
 }
 
+
+/* ==================================
+   EVENTIFY HOME PAGE
+================================== */
+
+.home-page {
+    padding: 25px 0 50px;
+}
+
+/* Welcome section */
+
+.home-hero {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(120deg, #f5f0fb, #eee6fa);
+    border: 1px solid #eee8f7;
+    border-radius: 18px;
+    padding: 45px;
+    margin-bottom: 45px;
+}
+
+.home-hero-content {
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+}
+
+.home-label {
+    color: #9876c5;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.home-hero h1 {
+    color: #514366;
+    font-size: 2.5rem;
+    font-weight: 750;
+    margin: 12px 0;
+}
+
+.home-hero p {
+    color: #81788e;
+    font-size: 1.05rem;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.home-hero-btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.home-hero-icon {
+    width: 150px;
+    height: 150px;
+    border-radius: 35px;
+    background: rgba(255,255,255,0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #9876c5;
+    font-size: 75px;
+    transform: rotate(8deg);
+    margin-right: 30px;
+}
+
+/* Section heading */
+
+.home-modules {
+    margin-bottom: 35px;
+}
+
+.home-section-heading {
+    margin-bottom: 22px;
+}
+
+.home-section-heading h2 {
+    color: #514366;
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.home-section-heading p {
+    color: #8b8495;
+    margin: 0;
+}
+
+/* Module cards */
+
+.home-module-card {
+    height: 100%;
+    background: white;
+    border: 1px solid #eee8f7;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 3px 15px rgba(120, 90, 160, 0.05);
+    transition: 0.25s ease;
+}
+
+.home-module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(120, 90, 160, 0.12);
+    border-color: #d9c9ed;
+}
+
+.home-module-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.events-icon {
+    background: #eee6fa;
+    color: #8060ad;
+}
+
+.categories-icon {
+    background: #f5edf9;
+    color: #9876c5;
+}
+
+.home-module-card h3 {
+    color: #514366;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.home-module-card p {
+    color: #8b8495;
+    line-height: 1.7;
+    min-height: 55px;
+    margin-bottom: 25px;
+}
+
+.home-module-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.home-module-actions a {
+    text-decoration: none;
+}
+
+.home-secondary-link {
+    color: #8060ad;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.home-secondary-link:hover {
+    color: #60477f;
+}
+
+/* Information section */
+
+.home-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #faf8fd;
+    border: 1px solid #eee8f7;
+    border-radius: 14px;
+    padding: 22px 25px;
+}
+
+.home-info-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: #eee6fa;
+    color: #8060ad;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.home-info h5 {
+    color: #514366;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.home-info p {
+    color: #8b8495;
+    margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .home-hero {
+        padding: 30px 25px;
+    }
+
+    .home-hero h1 {
+        font-size: 2rem;
+    }
+
+    .home-hero-icon {
+        display: none;
+    }
+
+    .home-module-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .home-page {
+        padding-top: 15px;
+    }
+
+    .home-hero {
+        padding: 25px 20px;
+    }
+
+    .home-module-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ==================================
+   CATEGORY MANAGEMENT
+================================== */
+
+.category-page {
+    padding-top: 15px;
+}
+
+.category-form-page {
+    max-width: 850px;
+}
+
+.category-details-page {
+    max-width: 900px;
+}
+
+/* Category empty state icon */
+
+.category-empty-icon {
+    display: block;
+    font-size: 42px;
+    color: #b29bd2;
+    margin-bottom: 15px;
+}
+
+.category-details-empty {
+    padding: 35px 15px;
+}
+
+/* Associated events */
+
+.category-associated-events {
+    margin-top: 10px;
+}
+
+.category-associated-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.category-associated-heading h5 {
+    color: #514366;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Category form textarea */
+
+.category-form-page textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+
+/* PARTICIPANTS HOME CARD */
+.participants-icon {
+    background: #eee8f8;
+    color: #9876c5;
+}
+/* PARTICIPANT MANAGEMENT */
+
+.participants-icon {
+    background: #eee8f8;
+    color: #9876c5;
+}
+
+.participant-form-page {
+    max-width: 850px;
+}
+
+.participant-details-page {
+    max-width: 900px;
+}
+
+/* Participant search */
+.events-page .input-group {
+    max-width: 650px;
+}
+
+.events-page .input-group .form-control {
+    border-radius: 10px 0 0 10px;
+    border: 1px solid #e5deef;
+}
+
+.events-page .input-group .eventify-primary-btn {
+    border-radius: 0 10px 10px 0;
+}
+
+/* FIX PARTICIPANT ACTION BUTTONS */
+
+.event-actions {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 230px;
+}
+
+.event-actions .event-action-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: auto !important;
+    min-width: 75px;
+    height: 36px;
+    padding: 7px 10px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    font-weight: 600;
+    text-decoration: none !important;
+    opacity: 1 !important;
+}
+
+.event-actions .event-action-btn i {
+    display: inline-block !important;
+    font-size: 14px !important;
+    visibility: visible !important;
+}
+
+.event-actions .details-btn {
+    background: #eee8f8 !important;
+    color: #8060ad !important;
+}
+
+.event-actions .edit-btn {
+    background: #fff2d9 !important;
+    color: #b17b20 !important;
+}
+
+.event-actions .delete-btn {
+    background: #fde8e8 !important;
+    color: #d9534f !important;
+}
+
+.event-actions .event-action-btn span {
+    display: inline !important;
+    visibility: visible !important;
+}

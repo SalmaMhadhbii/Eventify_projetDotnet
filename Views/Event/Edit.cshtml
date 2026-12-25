@@ -18,6 +18,8 @@
               asp-route-id="@Model.Id"
               method="post">
 
+            @Html.AntiForgeryToken()
+
             <input type="hidden" asp-for="Id" />
 
             <div asp-validation-summary="ModelOnly"
@@ -81,12 +83,18 @@
                           class="text-danger"></span>
                 </div>
 
+                <!-- Category dropdown -->
                 <div class="col-md-6 mb-3">
-                    <label asp-for="CategoryId" class="form-label"></label>
-                    <input asp-for="CategoryId"
-                           type="number"
-                           class="form-control eventify-input"
-                           placeholder="Enter category ID" />
+                    <label asp-for="CategoryId" class="form-label">
+                        Category
+                    </label>
+
+                    <select asp-for="CategoryId"
+                            asp-items="ViewBag.Categories"
+                            class="form-select eventify-input">
+                        <option value="">-- Select a category --</option>
+                    </select>
+
                     <span asp-validation-for="CategoryId"
                           class="text-danger"></span>
                 </div>
