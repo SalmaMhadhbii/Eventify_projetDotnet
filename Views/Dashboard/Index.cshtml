@@ -1,0 +1,86 @@
+@model Eventify_projetDotnet.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var totals = new[]
+    {
+        ("Total Events", Model.TotalEvents, "Event"),
+        ("Total Categories", Model.TotalCategories, "Category"),
+        ("Total Participants", Model.TotalParticipants, "Participant"),
+        ("Total Registrations", Model.TotalRegistrations, "Registration")
+    };
+    var details = new[]
+    {
+        ("Confirmed", Model.ConfirmedRegistrations, "text-success"),
+        ("Pending", Model.PendingRegistrations, "text-warning"),
+        ("Cancelled", Model.CancelledRegistrations, "text-danger"),
+        ("Upcoming Events", Model.UpcomingEvents, "text-primary"),
+        ("Completed Events", Model.CompletedEvents, "text-secondary")
+    };
+}
+
+<div class="events-page">
+    <h1 class="events-title">Welcome to the Dashboard</h1>
+    <p class="events-subtitle">Overview of your platform activity.</p>
+
+    <div class="row g-3 mb-3">
+        @foreach (var (label, value, controller) in totals)
+        {
+            <div class="col-6 col-lg-3">
+                <a asp-controller="@controller" asp-action="Index" class="card text-center text-decoration-none h-100">
+                    <div class="card-body">
+                        <h2>@value</h2>
+                        <span>@label</span>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+
+    <div class="row g-3 mb-4">
+        @foreach (var (label, value, color) in details)
+        {
+            <div class="col-6 col-lg">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <h3 class="@color">@value</h3>
+                        <span>@label</span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="event-table-card mb-4">
+        <h5>Upcoming Events</h5>
+        <table class="table eventify-table">
+            <thead><tr><th>Title</th><th>Location</th><th>Start date</th></tr></thead>
+            <tbody>
+                @foreach (var e in Model.NextEvents)
+                {
+                    <tr><td>@e.Title</td><td>@e.Location</td><td>@e.StartDate.ToString("dd/MM/yyyy HH:mm")</td></tr>
+                }
+                @if (!Model.NextEvents.Any())
+                {
+                    <tr><td colspan="3">No upcoming events.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="event-table-card">
+        <h5>Latest Registrations</h5>
+        <table class="table eventify-table">
+            <thead><tr><th>Participant</th><th>Event</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+                @foreach (var r in Model.LatestRegistrations)
+                {
+                    <tr><td>@r.Participant?.FullName</td><td>@r.Event?.Title</td><td>@r.RegistrationDate.ToString("dd/MM/yyyy HH:mm")</td><td>@r.Status</td></tr>
+                }
+                @if (!Model.LatestRegistrations.Any())
+                {
+                    <tr><td colspan="4">No registrations yet.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
