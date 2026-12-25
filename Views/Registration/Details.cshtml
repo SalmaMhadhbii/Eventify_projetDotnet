@@ -1,0 +1,13 @@
+@model Registration
+@{ ViewData["Title"] = "Registration Details"; }
+
+<div class="events-page">
+    <h1 class="events-title">Registration Details</h1>
+    <div class="event-table-card">
+        <p><strong>Event:</strong> @Model.Event?.Title</p>
+        <p><strong>Participant:</strong> @Model.Participant?.FullName (@Model.Participant?.Email)</p>
+        <p><strong>Date:</strong> @Model.RegistrationDate.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Status:</strong> <partial name="_Status" model="Model.Status" /></p>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+    </div>
+</div>

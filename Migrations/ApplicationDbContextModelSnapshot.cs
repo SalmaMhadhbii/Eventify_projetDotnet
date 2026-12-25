@@ -118,6 +118,37 @@ namespace Eventify_projetDotnet.Migrations
                     b.ToTable("Participants");
                 });
 
+            modelBuilder.Entity("Eventify_projetDotnet.Models.Registration", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ParticipantId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("RegistrationDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventId");
+
+                    b.HasIndex("ParticipantId");
+
+                    b.ToTable("Registrations");
+                });
+
             modelBuilder.Entity("Eventify_projetDotnet.Models.Event", b =>
                 {
                     b.HasOne("Eventify_projetDotnet.Models.Category", "Category")
@@ -129,9 +160,38 @@ namespace Eventify_projetDotnet.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("Eventify_projetDotnet.Models.Registration", b =>
+                {
+                    b.HasOne("Eventify_projetDotnet.Models.Event", "Event")
+                        .WithMany("Registrations")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Eventify_projetDotnet.Models.Participant", "Participant")
+                        .WithMany("Registrations")
+                        .HasForeignKey("ParticipantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("Participant");
+                });
+
             modelBuilder.Entity("Eventify_projetDotnet.Models.Category", b =>
                 {
                     b.Navigation("Events");
+                });
+
+            modelBuilder.Entity("Eventify_projetDotnet.Models.Event", b =>
+                {
+                    b.Navigation("Registrations");
+                });
+
+            modelBuilder.Entity("Eventify_projetDotnet.Models.Participant", b =>
+                {
+                    b.Navigation("Registrations");
                 });
 #pragma warning restore 612, 618
         }

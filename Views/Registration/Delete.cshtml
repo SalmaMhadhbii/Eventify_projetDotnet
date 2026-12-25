@@ -1,0 +1,17 @@
+@model Registration
+@{ ViewData["Title"] = "Delete Registration"; }
+
+<div class="events-page">
+    <h1 class="events-title">Delete Registration</h1>
+    <div class="event-table-card">
+        <p><strong>Event:</strong> @Model.Event?.Title</p>
+        <p><strong>Participant:</strong> @Model.Participant?.FullName (@Model.Participant?.Email)</p>
+        <p><strong>Date:</strong> @Model.RegistrationDate.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Status:</strong> <partial name="_Status" model="Model.Status" /></p>
+        <div class="alert alert-warning">Do you really want to delete this registration?</div>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

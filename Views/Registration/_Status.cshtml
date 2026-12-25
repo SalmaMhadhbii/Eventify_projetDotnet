@@ -1,0 +1,2 @@
+@model string
+<span class="badge @(Model == "Confirmed" ? "bg-success" : Model == "Cancelled" ? "bg-danger" : "bg-warning text-dark")">@Model</span>
